@@ -12,7 +12,7 @@
 ## קישור לאתר החי
 
 האפליקציה פרוסה וזמינה ב-Render:
-`https://<הכתובת_המדויקת_מRender>`
+https://react-p-tasks-tracker.onrender.com/
 
 <img width="1000" height="790" alt="image" src="https://github.com/user-attachments/assets/88c46d1e-5a95-4f95-a457-f7978040fb74" />
 
