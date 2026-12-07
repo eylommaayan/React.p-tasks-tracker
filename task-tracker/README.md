@@ -1,32 +1,56 @@
-# React + TypeScript + Vite
+# מעקב משימות — פרויקט לימודי ב-React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+אפליקציה קטנה לניהול משימות, שנועדה לתרגל מושגים מרכזיים ב-React וב-TypeScript.
+אפשר להוסיף משימה עם תאריך ושעה, לסמן אותה כהושלמה, למחוק אותה ולסנן את הרשימה.
+המשימות נשמרות בדפדפן באמצעות `localStorage` — אין בפרויקט שרת או מסד נתונים.
 
-Currently, two official plugins are available:
+## מה לומדים בפרויקט?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **רכיבים ו-JSX** — חלוקת הממשק לחלקים קטנים שאפשר להרכיב ולתחזק.
+- **Props** — העברת נתונים ופונקציות בין רכיבים, למשל מ-`App` אל `TaskForm` ו-`TaskItem`.
+- **TypeScript** — הגדרת טיפוסים לנתוני משימה ולמסננים, ובדיקת ה-props של הרכיבים.
+- **State עם `useState`** — שמירת הערכים של הטופס, רשימת המשימות והמסנן שנבחר.
+- **טפסים מבוקרים ואירועים** — חיבור ערכי השדות ל-state ועדכונם בעזרת `onChange` ושליחת הטופס בעזרת `onSubmit`.
+- **עדכון מערכים באופן בלתי משתנה** — הוספה, מחיקה וסימון משימות באמצעות `map` ו-`filter`.
+- **רינדור רשימות** — יצירת רכיב לכל משימה עם `map` ומתן `key` ייחודי ל-React.
+- **רינדור מותנה** — הצגת סמל לפי מצב המשימה והצגת הודעה מתאימה כשהרשימה ריקה.
+- **תופעות לוואי עם `useEffect`** — שמירת הרשימה ב-`localStorage` בכל שינוי וטעינתה בפתיחת האפליקציה.
+- **עיצוב עם `styled-components`** — עיצוב רכיבים ושינוי המראה לפי props, למשל לפי מצב ההשלמה.
+- **ממשק בעברית** — כיווניות מימין לשמאל, תוויות נגישות והודעות אימות בעברית.
 
-## React Compiler
+## מבנה הפרויקט
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/App.tsx` — מנהל את ה-state, את פעולות המשימות, את הסינון ואת השמירה.
+- `src/components/Title.tsx` — מציג את כותרת האפליקציה ואת מספר המשימות שנותרו.
+- `src/components/TaskForm.tsx` — מציג טופס מבוקר ליצירת משימה.
+- `src/components/TaskItem.tsx` — מציג משימה יחידה ומאפשר לסמן אותה או למחוק אותה.
+- `src/types/task.tsx` — מגדיר את הטיפוסים `Task` ו-`FilterType`.
+- `src/styles/TaskTracker.styles.ts` — מכיל את סגנונות הרכיבים.
 
-## Expanding the Oxlint configuration
+## הפעלה
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+פתחו מסוף בתיקיית הפרויקט (`task-tracker`) והריצו:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+להרצת בדיקת TypeScript ובניית גרסת Production:
+
+```bash
+pnpm build
+```
+
+להרצת Oxlint:
+
+```bash
+pnpm lint
+```
+
+## רעיונות לתרגול
+
+- הוסיפו שדה עדיפות למשימה והציגו אותו בכרטיס.
+- הוסיפו אפשרות לערוך משימה קיימת.
+- הוסיפו מיון לפי תאריך.
+- פתחו את כלי המפתחים בדפדפן ובדקו כיצד הערכים נשמרים ב-Local Storage.
